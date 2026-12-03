@@ -1,4 +1,4 @@
-# Test config version: 3
+# Test config version: 4
 
 terraform {
   required_version = ">= 1.5.0"
