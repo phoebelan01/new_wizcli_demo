@@ -34,3 +34,17 @@ resource "aws_security_group" "wiz_test_allow_all" {
     Version = "1.0.0" # Bump this value to commit a quick change
   }
 }
+
+resource "aws_security_group" "wiz_test_rdp_open" {
+  name        = "wiz-test-rdp-open"
+  description = "Test security group allowing RDP from anywhere"
+  vpc_id      = "vpc-0123456789abcdef0"
+
+  ingress {
+    description = "Allow RDP from anywhere"
+    from_port   = 3389
+    to_port     = 3389
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
